@@ -15,7 +15,8 @@ function requestsPerSecond(timestamps, windowMs) {
   }
   const newest = Math.max(...timestamps);
   const inWindow = timestamps.filter((t) => newest - t < windowMs).length;
-  return (inWindow * 1000) / windowMs;
+  const perSecond = (inWindow * 1000) / windowMs;
+  return perSecond;
 }
 
 function waitBeforeNext(timestamps, limit, windowMs, now) {
